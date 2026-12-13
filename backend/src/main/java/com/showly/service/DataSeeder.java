@@ -41,10 +41,27 @@ public class DataSeeder implements ApplicationRunner {
         this.showtimeRepo = showtimeRepo; this.showSeatRepo = showSeatRepo; this.tierRepo = tierRepo;
     }
 
+    /**
+     * The catalogue is seeded once, relative to the day it is seeded, and never again. Left alone the
+     * schedule ages out: once the last seeded day has passed, every "now showing" query returns nothing
+     * and the demo looks empty. When no showtime is in the future, shift the whole schedule so the first
+     * one is later today. Bookings move with their showtime; nothing is deleted.
+     */
+    void refreshStaleSchedule() {
+        Instant now = Instant.now();
+        if (showtimeRepo.countStartingAfter(now) > 0) return;
+        Instant earliest = showtimeRepo.findEarliestStart();
+        if (earliest == null) return;
+        Instant target = LocalDate.now(ZONE).atTime(18, 0).atZone(ZONE).toInstant();
+        long seconds = Duration.between(earliest, target).getSeconds();
+        if (seconds <= 0) return;
+        showtimeRepo.shiftAllSeconds(seconds);
+    }
+
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        if (cityRepo.count() > 0) return;
+        if (cityRepo.count() > 0) { refreshStaleSchedule(); return; }
 
         City pune = cityRepo.save(new City("Pune"));
         City mumbai = cityRepo.save(new City("Mumbai"));
