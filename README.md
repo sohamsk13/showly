@@ -1,5 +1,9 @@
 # Showly
 
+![Showly home](screenshots/01-city-picker.png)
+
+**Live demo: https://showly-idlk.onrender.com** — free tier, so the first load can take about a minute while the service wakes up.
+
 A movie and live-event ticket booking platform (BookMyShow/District-style), built as a
 full-stack portfolio project. Synthetic catalogue only: every movie, event, venue and
 artist is fictional.
@@ -80,7 +84,7 @@ cd frontend && npm test
   Real ticketing needs accounts and signed-in booking ownership.
 - **Demo QR is decorative** (deterministic pattern from the booking code), not a
   scannable ticket.
-- Not deployed; runs locally.
+- Hosted on Render's free tier: the service sleeps when idle, so the first request can take about a minute.
 
 ## Repo layout
 
