@@ -56,7 +56,7 @@ docker compose up --build
 createdb showly
 
 # 2. Backend (seeds the catalogue on first run)
-cd backend && ./mvnw spring-boot:run        # or: mvn spring-boot:run
+cd backend && mvn spring-boot:run        # Maven 3.9+ on JDK 17 (no wrapper is committed in this repo)
 
 # 3. Frontend dev server (proxies /api to :8080)
 cd frontend && npm install && npm run dev   # http://localhost:5173
