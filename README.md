@@ -2,6 +2,11 @@
 
 ![Showly home](screenshots/01-city-picker.png)
 
+https://github.com/user-attachments/assets/08efb416-8024-4101-aff5-bd2c2a9424c4
+
+*A walkthrough of the running app: city and date pick, seat map, a booking that races another user, and the confirmation code.*
+
+
 **Live demo: https://showly-idlk.onrender.com** — free tier, so the first load can take about a minute while the service wakes up.
 
 A movie and live-event ticket booking platform (BookMyShow/District-style), built as a
